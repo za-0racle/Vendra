@@ -1,5 +1,7 @@
 ﻿import {request} from './services.js';
 import {ghanaLocations} from '../supabase/functions/_shared/ghana.js';
+import './advertising.js';
+import {metaPixel, scrubberContent} from './services/metaPixel.js';
 const form=document.querySelector('#order-form'),region=document.querySelector('#order-region'),city=document.querySelector('#order-city'),other=document.querySelector('#order-other-city'),otherField=document.querySelector('#other-city-field');
 const totals={1:490,2:900,3:1250};
 for(const name of Object.keys(ghanaLocations)){const option=new Option(name,name);region.add(option);}
@@ -10,11 +12,17 @@ function total(){const selected=form.querySelector('[name="quantity"]:checked');
 form.querySelectorAll('[name="quantity"]').forEach(input=>input.addEventListener('change',total));
 document.querySelectorAll('.package .btn').forEach((button,index)=>button.addEventListener('click',()=>{form.querySelector(`[name="quantity"][value="${index+1}"]`).checked=true;total();}));
 let requestKey=crypto.randomUUID();
+form.addEventListener('focusin',()=>{
+ const quantity=Number(form.querySelector('[name="quantity"]:checked').value);
+ metaPixel.track('InitiateCheckout',scrubberContent(quantity,totals[quantity]),{eventId:'checkout-'+requestKey,once:true});
+});
 form.addEventListener('submit',async event=>{
  event.preventDefault();const button=document.querySelector('#submit-order'),result=document.querySelector('#order-result');button.disabled=true;result.classList.remove('error');result.textContent='Submitting your order...';
  try{
   const data=Object.fromEntries(new FormData(form));data.city=city.value==='__other__'?other.value.trim():city.value;delete data.city_selection;delete data.other_city;data.requestKey=requestKey;
   const payload=await request('/functions/v1/place-order',{method:'POST',body:data});
+  // A saved order is a lead: this endpoint does not verify payment.
+  if(payload.id && Number.isFinite(payload.total))metaPixel.track('Lead',scrubberContent(Number(data.quantity),payload.total),{eventId:'order-lead-'+payload.id,once:true});
   const ref=payload.order_number||payload.id;result.textContent=payload.message+' Order reference: '+ref;
   const confirmation={reference:ref,trackingUrl:payload.tracking_url||'',emailProvided:Boolean(data.email),emailStatus:payload.customer_email_status||'pending',createdAt:Date.now()};
   let destination='/thank-you.html';
