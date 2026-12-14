@@ -18,6 +18,10 @@
     {
       "source": "/car-visor",
       "destination": "/car-visor.html"
+    },
+    {
+      "source": "/hot-deals",
+      "destination": "/hot-deals.html"
     }
   ]
 }

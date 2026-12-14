@@ -9,8 +9,10 @@ export function createMetaPixel(win, doc) {
   const safely = fn => { try { return fn(); } catch { return false; } };
   const permittedPage = () => {
     const url = new URL(win.location.href);
-    // Never send private tracking/confirmation URLs or arbitrary URL parameters to Meta.
-    return ['/', '/index.html', '/car-visor.html'].includes(url.pathname) &&
+    // Confirmation tracking is allowed only after its private URL was cleaned.
+    if(['/thank-you.html','/thank-you'].includes(url.pathname))return !url.search&&!url.hash;
+    // Never send private tracking URLs or arbitrary URL parameters to Meta.
+    return ['/', '/index.html', '/hot-deals.html', '/car-visor.html'].includes(url.pathname) &&
       [...url.searchParams.keys()].every(key => ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].includes(key)) &&
       (!url.hash || Boolean(doc.getElementById(url.hash.slice(1))));
   };

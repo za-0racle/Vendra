@@ -40,7 +40,7 @@ test('stable conversion IDs deduplicate across instances; parameters omit PII',(
   assert.equal(next.pixel.track('Lead',params,{eventId:'order-123',once:true}),false);
 });
 test('private paths, tokens and unknown query parameters cannot initialize Pixel',()=>{
-  for(const path of ['/track.html#token=secret','/thank-you.html#tracking=secret','/admin.html','/?email=private@example.com','/#token=secret']){
+  for(const path of ['/track.html#token=secret','/thank-you.html#tracking=secret','/thank-you.html?order=private','/thank-you#token=secret','/admin.html','/?email=private@example.com','/#token=secret']){
     const b=browser({href:'https://www.vendrahub.com'+path});b.pixel.setConsent(true);assert.equal(b.scripts.length,0);
   }
 });
@@ -49,6 +49,14 @@ test('visor page tracks its own product after consent without contact details',(
   b.pixel.track('ViewContent',scrubberContent(1,520,'anti-glare-car-visor'));
   assert.equal(b.calls[0][3].content_ids[0],'anti-glare-car-visor');
   assert.equal(b.calls[0][3].value,520);
+});
+test('clean thank-you page sends a PageView only after advertising consent',()=>{
+  for(const path of ['/thank-you.html','/thank-you']){
+    const b=browser({href:'https://www.vendrahub.com'+path});b.pixel.pageView();assert.equal(b.scripts.length,0);
+    b.pixel.setConsent(true);assert.equal(b.scripts.length,1);
+    const events=b.win.fbq.queue.map(args=>[...args]).filter(args=>args[0]==='trackSingle');
+    assert.equal(events.length,1);assert.equal(events[0][2],'PageView');
+  }
 });
 test('blocked storage and tracking exceptions do not interrupt business actions',()=>{
   const b=browser({blocked:true});assert.doesNotThrow(()=>b.pixel.restoreConsent());b.pixel.setConsent(true);b.capture();
