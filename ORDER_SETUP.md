@@ -1,5 +1,16 @@
 ﻿# Vendrahub orders: Vercel + Supabase + Resend
 
+## December 2026 prices, WhatsApp, and car visor
+
+1. Run `supabase/migrations/202612140001_product_catalog.sql` after the two existing migrations. It preserves previous totals, identifies past orders as scrubbers, adds an optional WhatsApp number, and replaces the original fixed-price database constraint. Do not rerun earlier migrations on an existing database.
+2. Run `npm run prepare:dashboard`, then redeploy `place-order`, `admin-orders`, and `track-order` using the matching files in `supabase/dashboard/`.
+3. Deploy the frontend after the migration and functions. Both products now cost GH₵520 / GH₵980 / GH₵1,400 for 1 / 2 / 3 units. Product pricing lives in `supabase/functions/_shared/catalog.js`; backend validation determines the saved total. Historical orders and notification retries use their saved totals.
+4. The new product page is `/car-visor.html` (also `/car-visor`). Its checkout saves the product identity and sends product-specific notifications. WhatsApp is an optional customer contact field; it is not sent to Meta or exposed through order tracking.
+
+The scrubber battery copy follows the supplied JY-9011 packaging photo: 3-hour charging, 90-minute continuous use, 25W maximum power. The photo does not confirm a mAh capacity. Return requests are directed to support; no return period has been invented.
+
+Visor reference and photo source: https://verginy.com/products/drive-car-visor (photo `71yH63NSoJL._AC_SL1500.jpg`). Product copy describes the clip and folding panels; unverified polarization, UV protection, and night-vision claims have been omitted.
+
 The storefront is `index.html`; order management is `admin.html` (visit `/admin.html`). Vercel serves the frontend. Supabase stores orders and authorizes admins. Supabase Edge Functions notify `vendrahub5@gmail.com` through Resend. WhatsApp links are for enquiries only.
 
 ## Customer tracking update — deploy this version in order

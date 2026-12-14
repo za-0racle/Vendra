@@ -1,3 +1,4 @@
+import {products,defaultProductId} from '../../supabase/functions/_shared/catalog.js';
 export const PIXEL_ID = '1647872930362613';
 const CONSENT_KEY = 'vendrahub-advertising-consent-v1';
 const EVENTS = new Set(['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'CompleteRegistration', 'Search', 'AddToCart', 'Purchase']);
@@ -9,7 +10,7 @@ export function createMetaPixel(win, doc) {
   const permittedPage = () => {
     const url = new URL(win.location.href);
     // Never send private tracking/confirmation URLs or arbitrary URL parameters to Meta.
-    return ['/', '/index.html'].includes(url.pathname) &&
+    return ['/', '/index.html', '/car-visor.html'].includes(url.pathname) &&
       [...url.searchParams.keys()].every(key => ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].includes(key)) &&
       (!url.hash || Boolean(doc.getElementById(url.hash.slice(1))));
   };
@@ -73,8 +74,8 @@ export function createMetaPixel(win, doc) {
   return {track, pageView, setConsent, restoreConsent};
 }
 export const metaPixel = typeof window === 'undefined' ? null : createMetaPixel(window, document);
-// Stable catalog identifier for the existing single product, with package quantity separate.
-export function scrubberContent(quantity = 1, value = 490) {
-  return {content_ids: ['9-in-1-spin-scrubber'], content_type: 'product',
-    contents: [{id: '9-in-1-spin-scrubber', quantity}], currency: 'GHS', value, num_items: quantity};
+// Stable catalog identifiers with package quantity separate.
+export function scrubberContent(quantity = 1, value = products[defaultProductId].prices[1], productId = defaultProductId) {
+  return {content_ids: [productId], content_type: 'product',
+    contents: [{id: productId, quantity}], currency: 'GHS', value, num_items: quantity};
 }

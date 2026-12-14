@@ -12,7 +12,7 @@ settings.type = 'button'; settings.className = 'advertising-settings'; settings.
 settings.addEventListener('click', () => { panel.hidden = false; panel.querySelector('button').focus(); });
 let viewed = false;
 function showProduct() {
-  if (!viewed) viewed = Boolean(metaPixel.track('ViewContent', scrubberContent()));
+  if (!viewed) viewed = Boolean(metaPixel.track('ViewContent', scrubberContent(1, undefined, document.body.dataset.productId)));
 }
 panel.addEventListener('click', event => {
   const choice = event.target.dataset.choice;

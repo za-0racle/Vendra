@@ -10,7 +10,7 @@ Deno.serve(async(req:Request)=>{
   if(!auth.ok)return json(req,401,{error:'Please sign in again.'});
   const user=await auth.json();const admins=await rest(`order_admins?user_id=eq.${encodeURIComponent(user.id)}&select=user_id`);
   if(!admins.length)return json(req,403,{error:'This account does not have admin access.'});
-  if(req.method==='GET')return json(req,200,{orders:await rest('orders?select=id,order_number,created_at,name,phone,email,address,region,city,quantity,total,status,email_status,email_error,order_customer_notifications(event,state,error)&order=created_at.desc&limit=1000')});
+  if(req.method==='GET')return json(req,200,{orders:await rest('orders?select=id,order_number,created_at,name,phone,whatsapp,email,address,region,city,product_id,quantity,total,status,email_status,email_error,order_customer_notifications(event,state,error)&order=created_at.desc&limit=1000')});
   let input;try{input=await readBody(req);}catch{return json(req,400,{error:'Invalid request.'});}
   if(!/^[a-f0-9-]{36}$/i.test(input.id||''))return json(req,400,{error:'Invalid order reference.'});
   const row=(await rest(`orders?id=eq.${encodeURIComponent(input.id)}&select=*`))[0];if(!row)return json(req,404,{error:'Order not found.'});

@@ -1,4 +1,5 @@
-﻿import {request,configured} from './services.js';
+﻿import {orderPackage} from '../supabase/functions/_shared/catalog.js';
+import {request,configured} from './services.js';
 const $=id=>document.getElementById(id);
 const statuses=['new','confirmed','dispatched','delivered','cancelled'];
 let session=null,orders=[];
@@ -20,11 +21,11 @@ function el(tag,text){const node=document.createElement(tag);if(text!==undefined
 function render(){
  $('metric-total').textContent=orders.length;$('metric-new').textContent=orders.filter(o=>o.status==='new').length;$('metric-delivered').textContent=orders.filter(o=>o.status==='delivered').length;$('metric-value').textContent=money(orders.filter(o=>o.status!=='cancelled').reduce((n,o)=>n+o.total,0));
  const query=$('search').value.toLowerCase().trim(),status=$('filter-status').value;
- const filtered=orders.filter(o=>(!status||o.status===status)&&[o.name,o.phone,o.email,o.address,o.order_number||'',o.id].some(v=>v.toLowerCase().includes(query)));
+ const filtered=orders.filter(o=>(!status||o.status===status)&&[o.name,o.phone,o.whatsapp||'',o.product_id||'9-in-1-spin-scrubber',o.email,o.address,o.order_number||'',o.id].some(v=>v.toLowerCase().includes(query)));
  const rows=filtered.map(order=>{
-  const tr=el('tr'),reference=el('td'),customer=el('td'),packageCell=el('td',order.quantity+' scrubber'+(order.quantity>1?'s':'')),total=el('td',money(order.total)),state=el('td'),email=el('td');
+  const tr=el('tr'),reference=el('td'),customer=el('td'),packageCell=el('td',orderPackage(order)),total=el('td',money(order.total)),state=el('td'),email=el('td');
   const ref=el('div',order.order_number||order.id);ref.className='reference';reference.append(ref,el('small',new Date(order.created_at).toLocaleString('en-GH',{timeZone:'Africa/Accra'})));
-  customer.append(el('strong',order.name),el('small',order.phone));if(order.email)customer.append(el('small',order.email));customer.append(el('small',order.address));
+  customer.append(el('strong',order.name),el('small',order.phone));if(order.whatsapp)customer.append(el('small','WhatsApp: '+order.whatsapp));if(order.email)customer.append(el('small',order.email));customer.append(el('small',order.address));
   const select=el('select');select.setAttribute('aria-label','Status for order '+order.id);
   for(const status of statuses){const option=el('option',status);option.value=status;select.append(option);}select.value=order.status;
   select.addEventListener('change',async()=>{select.disabled=true;const previous=order.status;try{await admin('PATCH',{id:order.id,status:select.value});order.status=select.value;await loadOrders();message('dashboard-message','Order status updated.');}catch(error){select.value=previous;message('dashboard-message',error.message,true);}finally{select.disabled=false;}});state.append(select);

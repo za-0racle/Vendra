@@ -44,6 +44,12 @@ test('private paths, tokens and unknown query parameters cannot initialize Pixel
     const b=browser({href:'https://www.vendrahub.com'+path});b.pixel.setConsent(true);assert.equal(b.scripts.length,0);
   }
 });
+test('visor page tracks its own product after consent without contact details',()=>{
+  const b=browser({href:'https://www.vendrahub.com/car-visor.html'});b.pixel.setConsent(true);b.capture();
+  b.pixel.track('ViewContent',scrubberContent(1,520,'anti-glare-car-visor'));
+  assert.equal(b.calls[0][3].content_ids[0],'anti-glare-car-visor');
+  assert.equal(b.calls[0][3].value,520);
+});
 test('blocked storage and tracking exceptions do not interrupt business actions',()=>{
   const b=browser({blocked:true});assert.doesNotThrow(()=>b.pixel.restoreConsent());b.pixel.setConsent(true);b.capture();
   assert.equal(b.pixel.track('Lead',{}, {eventId:'one',once:true}),'one');assert.equal(b.pixel.track('Lead',{}, {eventId:'one',once:true}),false);

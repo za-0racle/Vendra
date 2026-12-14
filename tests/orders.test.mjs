@@ -48,12 +48,32 @@ function gateway({mailFail=false,isAdmin=true,validToken=true,limit=true}={}){
  return {rows,notifications,sent,emailCount:()=>emails,customerEmailCount:()=>customerEmails,setMailFail:value=>mailFail=value};
 }
 test('prices cannot be overridden by the customer',()=>{
- for(const [quantity,total] of [[1,490],[2,900],[3,1250]])assert.equal(validateOrder({...input,quantity,total:1}).total,total);
+ for(const [quantity,total] of [[1,520],[2,980],[3,1400]])assert.equal(validateOrder({...input,quantity,total:1}).total,total);
+});
+test('visor checkout validates prices and sends product-specific emails',async()=>{
+ for(const [quantity,total] of [[1,520],[2,980],[3,1400]])assert.equal(validateOrder({...input,product_id:'anti-glare-car-visor',quantity,total:1}).total,total);
+ const g=gateway();const result=await place(request('POST',{...input,product_id:'anti-glare-car-visor'}));
+ assert.equal(result.status,201);assert.equal(g.rows[0].product_id,'anti-glare-car-visor');
+ assert.ok(g.sent.every(mail=>mail.data.text.includes('2 car visors')&&!mail.data.text.includes('scrubber')));
+ assert.equal((await place(request())).status,409);
+ for(const product_id of ['unknown','__proto__',''])assert.throws(()=>validateOrder({...input,product_id,total:520}));
+});
+test('WhatsApp number is optional, validated, saved and included in admin notification',async()=>{
+ assert.equal(validateOrder(input).whatsapp,'');assert.throws(()=>validateOrder({...input,whatsapp:'invalid'}));
+ const g=gateway();const result=await place(request('POST',{...input,whatsapp:'+233 24 765 4321'}));
+ assert.equal(result.status,201);assert.equal(g.rows[0].whatsapp,'+233 24 765 4321');
+ assert.ok(g.sent.some(mail=>mail.data.text.includes('WhatsApp: +233 24 765 4321')));
+ assert.equal((await place(request('POST',{...input,whatsapp:'+233 24 000 0000'}))).status,409);
+});
+test('tracking includes product identity without disclosing the WhatsApp number',async()=>{
+ const g=gateway();await place(request('POST',{...input,product_id:'anti-glare-car-visor',whatsapp:'+233 24 765 4321'}));
+ const result=await track(request('POST',{token:g.rows[0].tracking_token}));const {order}=await result.json();
+ assert.equal(order.product_id,'anti-glare-car-visor');assert.ok(!('whatsapp' in order));
 });
 test('rejects missing details, invalid quantity, invalid email and bot trap',()=>{
  for(const change of [{name:''},{address:'short'},{quantity:4},{quantity:1.5},{email:'bad'},{website:'bot'},{requestKey:'invalid'},{phone:'hello'}])assert.throws(()=>validateOrder({...input,...change}));
 });
-test('records order and sends Resend notification',async()=>{const g=gateway();const r=await place(request());assert.equal(r.status,201);assert.equal(g.rows.length,1);assert.equal(g.rows[0].total,900);assert.equal(g.rows[0].email_status,'sent');assert.equal(g.emailCount(),1);});
+test('records order and sends Resend notification',async()=>{const g=gateway();const r=await place(request());assert.equal(r.status,201);assert.equal(g.rows.length,1);assert.equal(g.rows[0].total,980);assert.equal(g.rows[0].email_status,'sent');assert.equal(g.emailCount(),1);});
 test('same submission retry does not duplicate order or email',async()=>{const g=gateway();await place(request());await place(request());assert.equal(g.rows.length,1);assert.equal(g.emailCount(),1);});
 test('reusing a submission key with changed details is rejected',async()=>{const g=gateway();await place(request());const r=await place(request('POST',{...input,name:'Different Person'}));assert.equal(r.status,409);assert.equal(g.rows.length,1);});
 test('failed notification retains accepted order for admin retry',async()=>{const g=gateway({mailFail:true});const r=await place(request());assert.equal(r.status,201);assert.equal(g.rows[0].email_status,'failed');assert.equal(g.rows.length,1);});

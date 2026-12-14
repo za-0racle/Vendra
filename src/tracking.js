@@ -1,4 +1,5 @@
-﻿import {request} from './services.js';
+﻿import {orderPackage} from '../supabase/functions/_shared/catalog.js';
+import {request} from './services.js';
 const token=new URLSearchParams(location.hash.slice(1)).get('token');
 const $=id=>document.getElementById(id);
 const statuses=['new','confirmed','dispatched','delivered'];
@@ -10,7 +11,7 @@ async function load(){
  try{
   const {order}=await request('/functions/v1/track-order',{method:'POST',body:{token}});
   $('tracking-card').hidden=false;$('track-reference').textContent=order.order_number;$('track-status').textContent=labels[order.status]||order.status;
-  $('track-package').textContent=order.quantity+' scrubber'+(order.quantity>1?'s':'');$('track-total').textContent='GH₵ '+order.total.toLocaleString('en-GH');$('track-explanation').textContent=descriptions[order.status]||'';
+  $('track-package').textContent=orderPackage(order);$('track-total').textContent='GH₵ '+order.total.toLocaleString('en-GH');$('track-explanation').textContent=descriptions[order.status]||'';
   const current=statuses.indexOf(order.status);const list=order.status==='cancelled'?['cancelled']:statuses;
   $('timeline').replaceChildren(...list.map(status=>{const li=document.createElement('li'),dot=document.createElement('span'),text=document.createElement('span');dot.className='dot';const done=statuses.indexOf(status)<=current&&current>=0;dot.textContent=done?'✓':'';text.textContent=labels[status];li.append(dot,text);li.classList.toggle('complete',done);li.classList.toggle('current',status===order.status);if(status===order.status)li.setAttribute('aria-current','step');return li;}));
   $('feedback').textContent='Updated just now.';

@@ -2,7 +2,7 @@
 import {stripTypeScriptTypes} from 'node:module';
 import vm from 'node:vm';
 fs.mkdirSync('supabase/dashboard',{recursive:true});
-const shared=['supabase/functions/_shared/ghana.js','supabase/functions/_shared/orders.js','supabase/functions/_shared/http.ts'].map(path=>fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'')).join('\n\n');
+const shared=['supabase/functions/_shared/catalog.js','supabase/functions/_shared/ghana.js','supabase/functions/_shared/orders.js','supabase/functions/_shared/http.ts'].map(path=>fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'')).join('\n\n');
 for(const name of ['place-order','admin-orders','track-order']){
  const entry=fs.readFileSync(`supabase/functions/${name}/index.ts`,'utf8').replace(/^\uFEFF/,'').replace(/^import .*;\r?\n/gm,'');
  const code='// Generated dashboard copy. Paste the entire file into Supabase index.ts.\n// Regenerate with: npm run prepare:dashboard\n'+(shared+'\n\n'+entry).replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
