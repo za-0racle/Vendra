@@ -27,6 +27,7 @@ A 401 means the header or secret is incorrect. A 503 means the function is not c
 Supabase documents Free-plan pausing based on low database activity over a seven-day window, and says a few database requests per day typically suffice. Scheduled checks generate that activity, but do not guarantee the project will never be paused or automatically restore an already paused project. A paid plan is the documented way to remove inactivity pausing. If the project is paused, resume it in the Supabase dashboard first.
 
 Official references:
+
 - https://supabase.com/docs/guides/platform/free-project-pausing
 - https://cron-job.org/en/faq/
 

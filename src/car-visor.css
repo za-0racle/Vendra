@@ -1,1 +1,74 @@
-.visor-nav{display:flex;gap:24px;font-size:16px}.visor-photo{margin:0;min-width:0}.visor-photo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.visor-photo figcaption{font-size:14px;color:var(--muted);margin-top:12px}.visor-hero h1{font-size:clamp(44px,5vw,66px)}.visor-hero .hero-copy p{max-width:520px}.visor-hero .hero-notes{font-size:14px}#visor-enquiry{scroll-margin-top:110px}#visor-enquiry textarea{width:100%;font:inherit;border:1px solid #b6c6a8;border-radius:8px;padding:12px;resize:vertical}#visor-enquiry textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#visor-enquiry .field-help{color:var(--muted)}@media(max-width:650px){.visor-nav{display:none}.visor-hero h1{font-size:44px;letter-spacing:-1.5px}.visor-hero .hero-actions{flex-direction:column;align-items:stretch}.navorder{font-size:13px}.brand{font-size:28px}.visor-photo{max-width:500px;margin:auto}.footer{padding-bottom:120px}}
+.visor-nav {
+  display: flex;
+  gap: 24px;
+  font-size: 16px;
+}
+.visor-photo {
+  margin: 0;
+  min-width: 0;
+}
+.visor-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.visor-photo figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.visor-hero h1 {
+  font-size: clamp(44px, 5vw, 66px);
+}
+.visor-hero .hero-copy p {
+  max-width: 520px;
+}
+.visor-hero .hero-notes {
+  font-size: 14px;
+}
+#visor-enquiry {
+  scroll-margin-top: 110px;
+}
+#visor-enquiry textarea {
+  width: 100%;
+  font: inherit;
+  border: 1px solid #b6c6a8;
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+}
+#visor-enquiry textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+#visor-enquiry .field-help {
+  color: var(--muted);
+}
+@media (max-width: 650px) {
+  .visor-nav {
+    display: none;
+  }
+  .visor-hero h1 {
+    font-size: 44px;
+    letter-spacing: -1.5px;
+  }
+  .visor-hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .navorder {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 28px;
+  }
+  .visor-photo {
+    max-width: 500px;
+    margin: auto;
+  }
+  .footer {
+    padding-bottom: 120px;
+  }
+}

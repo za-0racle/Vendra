@@ -4,13 +4,13 @@ Pixel: `1647872930362613`. The existing Vite multipage architecture and Supabase
 
 ## Current event mapping
 
-| Activity | Event | Source |
-| --- | --- | --- |
-| Public storefront visit after advertising consent | PageView | Once per document/path; section anchors do not count as routes |
-| Thank-you page after advertising consent | PageView | URL query/fragment removed before loading Meta; no automatic Lead or Purchase on page load |
-| Spin scrubber product page | ViewContent | Once per document after consent |
-| First focus in the order form | InitiateCheckout | Selected quantity and existing package total |
-| Successful place-order API response | Lead | Server-returned order ID and total; deduplicated across retries |
+| Activity                                          | Event            | Source                                                                                     |
+| ------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ |
+| Public storefront visit after advertising consent | PageView         | Once per document/path; section anchors do not count as routes                             |
+| Thank-you page after advertising consent          | PageView         | URL query/fragment removed before loading Meta; no automatic Lead or Purchase on page load |
+| Spin scrubber product page                        | ViewContent      | Once per document after consent                                                            |
+| First focus in the order form                     | InitiateCheckout | Selected quantity and existing package total                                               |
+| Successful place-order API response               | Lead             | Server-returned order ID and total; deduplicated across retries                            |
 
 The shop sells in **GHS**, with package totals 520 / 980 / 1400 for both products. Stable product identifiers are `9-in-1-spin-scrubber` and `anti-glare-car-visor`.
 

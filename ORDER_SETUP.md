@@ -103,5 +103,5 @@ Run `npm run prepare:dashboard` after backend source changes. It generates stand
 In Supabase Edge Functions > Deploy a new function > Via Editor, replace all index.ts contents with the corresponding generated file. Name the functions exactly `place-order` and `admin-orders`, then deploy each. Set the gateway Verify JWT option off for both, matching supabase/config.toml. The admin handler still verifies the user token and administrator membership itself. Do not paste the modular source entrypoints alone: they depend on shared files.
 
 ## Scheduled backend health checks
-See CRON_SETUP.md for the secret-protected backend-health function and external scheduler setup. No extra database migration or frontend changes are required.
 
+See CRON_SETUP.md for the secret-protected backend-health function and external scheduler setup. No extra database migration or frontend changes are required.

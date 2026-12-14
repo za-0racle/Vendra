@@ -9,9 +9,12 @@
     "preview": "vite preview --configLoader native",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
     "check:backend": "node scripts/check-backend.mjs",
-    "prepare:dashboard": "node scripts/prepare-dashboard.mjs"
+    "prepare:dashboard": "node scripts/prepare-dashboard.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "prettier": "^3.10.3",
     "vite": "^8.3.0"
   },
   "engines": {
