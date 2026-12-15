@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 const friendlyPaths = {
-  '/9in1crubber': '/hot-deals.html',
+  '/9in1scrubber': '/hot-deals.html',
   '/carvisor': '/car-visor.html',
   '/admin': '/admin.html',
   '/track': '/track.html',

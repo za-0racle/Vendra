@@ -8,7 +8,7 @@ Run `supabase/migrations/202612150001_dated_order_references.sql` once after the
 
 ### Clean sales pages and price synchronization — December 15
 
-Public URLs are `/` (products), `/9in1crubber` (scrubber), `/carvisor` (visor), `/thank-you`, `/track`, and `/admin`. Product sales pages have a brand-only header. Vercel redirects old `.html` and Hot Deals links to the clean URLs; old private tracking fragments continue to work. The HTML source filenames remain unchanged for the Vite build.
+Public URLs are `/` (products), `/9in1scrubber` (scrubber), `/carvisor` (visor), `/thank-you`, `/track`, and `/admin`. Product sales pages have a brand-only header. Vercel redirects old `.html` and Hot Deals links to the clean URLs; old private tracking fragments continue to work. The HTML source filenames remain unchanged for the Vite build.
 
 Checkout now reads the public catalog from `GET /functions/v1/place-order` before submitting. If the deployed function is old or its prices differ, no order is submitted. The POST also checks `expected_total` against its own validated price. Both products use GH₵520 / GH₵980 / GH₵1,400. Admin, customer emails, and tracking display the saved order total. Existing orders retain their original totals.
 

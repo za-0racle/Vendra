@@ -115,7 +115,7 @@ test('visor page tracks its own product after consent without contact details', 
   assert.equal(b.calls[0][3].value, 520);
 });
 test('clean sales URLs accept advertising campaign links after consent', () => {
-  for (const path of ['/9in1crubber', '/carvisor']) {
+  for (const path of ['/9in1scrubber', '/carvisor']) {
     const b = browser({
       href: 'https://vendrahub.com' + path + '?fbclid=sample&utm_id=campaign&ad_id=advert',
     });

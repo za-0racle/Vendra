@@ -4,8 +4,13 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/9in1crubber",
+      "destination": "/9in1scrubber",
+      "permanent": true
+    },
+    {
       "source": "/hot-deals.html",
-      "destination": "/9in1crubber",
+      "destination": "/9in1scrubber",
       "permanent": true
     },
     {
@@ -35,7 +40,7 @@
     },
     {
       "source": "/hot-deals",
-      "destination": "/9in1crubber",
+      "destination": "/9in1scrubber",
       "permanent": true
     },
     {
@@ -46,7 +51,7 @@
   ],
   "rewrites": [
     {
-      "source": "/9in1crubber",
+      "source": "/9in1scrubber",
       "destination": "/hot-deals.html"
     },
     {

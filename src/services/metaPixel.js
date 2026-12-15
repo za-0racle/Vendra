@@ -33,7 +33,7 @@ export function createMetaPixel(win, doc) {
       [
         '/',
         '/index.html',
-        '/9in1crubber',
+        '/9in1scrubber',
         '/carvisor',
         '/hot-deals.html',
         '/car-visor.html',
