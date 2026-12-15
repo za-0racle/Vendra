@@ -2,7 +2,57 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/hot-deals.html",
+      "destination": "/9in1crubber",
+      "permanent": true
+    },
+    {
+      "source": "/car-visor.html",
+      "destination": "/carvisor",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/track.html",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you.html",
+      "destination": "/thank-you",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hot-deals",
+      "destination": "/9in1crubber",
+      "permanent": true
+    },
+    {
+      "source": "/car-visor",
+      "destination": "/carvisor",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/9in1crubber",
+      "destination": "/hot-deals.html"
+    },
+    {
+      "source": "/carvisor",
+      "destination": "/car-visor.html"
+    },
     {
       "source": "/admin",
       "destination": "/admin.html"
@@ -14,14 +64,6 @@
     {
       "source": "/thank-you",
       "destination": "/thank-you.html"
-    },
-    {
-      "source": "/car-visor",
-      "destination": "/car-visor.html"
-    },
-    {
-      "source": "/hot-deals",
-      "destination": "/hot-deals.html"
     }
   ]
 }

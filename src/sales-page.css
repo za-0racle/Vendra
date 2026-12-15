@@ -1,0 +1,19 @@
+.sales-header {
+  display: grid;
+  place-items: center;
+  min-height: 88px;
+  padding: 20px;
+  position: relative;
+  background: #faf8f1;
+  border-bottom: 1px solid #dedfd3;
+}
+.sales-footer {
+  padding: 40px 24px 100px;
+  text-align: center;
+  border-top: 1px solid #dedfd3;
+}
+.sales-footer p {
+  margin-top: 12px;
+  color: #46584d;
+  font-size: 14px;
+}

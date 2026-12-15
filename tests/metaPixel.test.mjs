@@ -114,6 +114,21 @@ test('visor page tracks its own product after consent without contact details', 
   assert.equal(b.calls[0][3].content_ids[0], 'anti-glare-car-visor');
   assert.equal(b.calls[0][3].value, 520);
 });
+test('clean sales URLs accept advertising campaign links after consent', () => {
+  for (const path of ['/9in1crubber', '/carvisor']) {
+    const b = browser({
+      href: 'https://vendrahub.com' + path + '?fbclid=sample&utm_id=campaign&ad_id=advert',
+    });
+    b.pixel.setConsent(true);
+    assert.equal(b.scripts.length, 1);
+    b.capture();
+    assert.ok(b.pixel.track('InitiateCheckout', scrubberContent(2, 980)));
+    assert.ok(
+      b.pixel.track('Lead', scrubberContent(2, 980), { eventId: 'order-lead-test', once: true }),
+    );
+    assert.equal(b.pixel.track('Lead', {}, { eventId: 'order-lead-test', once: true }), false);
+  }
+});
 test('clean thank-you page sends a PageView only after advertising consent', () => {
   for (const path of ['/thank-you.html', '/thank-you']) {
     const b = browser({ href: 'https://www.vendrahub.com' + path });

@@ -56,7 +56,7 @@ const escapeHtml = (value) =>
   );
 const reference = (order) => order.order_number || order.id;
 function trackingUrl(order, env) {
-  return `${(env.SITE_URL || 'https://vendrahub.com').replace(/\/$/, '')}/track.html#token=${order.tracking_token}`;
+  return `${(env.SITE_URL || 'https://vendrahub.com').replace(/\/$/, '')}/track#token=${order.tracking_token}`;
 }
 function validateOrder(input) {
   const trim = (key, max) =>

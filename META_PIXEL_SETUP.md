@@ -4,6 +4,8 @@ Pixel: `1647872930362613`. The existing Vite multipage architecture and Supabase
 
 ## Current event mapping
 
+Canonical sales URLs are `/9in1crubber` and `/carvisor`. Both accept normal Meta campaign parameters, send PageView and ViewContent after consent, track InitiateCheckout on order-form focus, and send Lead after the API saves an order. `/thank-you` supports a consent-based PageView only after removing all URL fragments and query parameters. Admin and private tracking pages stay excluded.
+
 | Activity                                          | Event            | Source                                                                                     |
 | ------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ |
 | Public storefront visit after advertising consent | PageView         | Once per document/path; section anchors do not count as routes                             |

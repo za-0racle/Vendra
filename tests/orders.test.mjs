@@ -61,7 +61,7 @@ function gateway({ mailFail = false, isAdmin = true, validToken = true, limit = 
       assert.equal(data.from, 'Vendrahub <orders@vendrahub.com>');
       if (customer) {
         assert.equal(data.to[0], rows[0]?.email || input.email);
-        assert.ok(data.text.includes('/track.html#token='));
+        assert.ok(data.text.includes('/track#token='));
         assert.ok(data.html.includes('Track your order'));
       } else {
         assert.equal(
@@ -156,6 +156,45 @@ function gateway({ mailFail = false, isAdmin = true, validToken = true, limit = 
     setMailFail: (value) => (mailFail = value),
   };
 }
+test('public catalog reports current prices without reading orders', async () => {
+  const g = gateway();
+  const result = await place(request('GET', null));
+  assert.equal(result.status, 200);
+  const { products } = await result.json();
+  for (const product of Object.values(products))
+    assert.deepEqual(product.prices, { 1: 520, 2: 980, 3: 1400 });
+  assert.equal(g.rows.length, 0);
+  assert.equal(g.sent.length, 0);
+});
+test('price mismatch is rejected before saving or emailing an order', async () => {
+  const g = gateway();
+  const result = await place(request('POST', { ...input, expected_total: 900 }));
+  assert.equal(result.status, 409);
+  assert.equal(g.rows.length, 0);
+  assert.equal(g.sent.length, 0);
+});
+test('new totals match checkout, emails, admin and tracking for both products', async () => {
+  for (const product_id of ['9-in-1-spin-scrubber', 'anti-glare-car-visor']) {
+    for (const [quantity, total] of [
+      [1, 520],
+      [2, 980],
+      [3, 1400],
+    ]) {
+      const g = gateway();
+      const result = await place(
+        request('POST', { ...input, product_id, quantity, expected_total: total }),
+      );
+      assert.equal(result.status, 201);
+      assert.equal((await result.json()).total, total);
+      assert.equal(g.rows[0].total, total);
+      assert.ok(g.sent.every((mail) => mail.data.text.includes(`Total: GH₵ ${total}`)));
+      const list = await admin(request('GET', null, { authorization: 'Bearer admin' }));
+      assert.equal((await list.json()).orders[0].total, total);
+      const tracked = await track(request('POST', { token: g.rows[0].tracking_token }));
+      assert.equal((await tracked.json()).order.total, total);
+    }
+  }
+});
 test('prices cannot be overridden by the customer', () => {
   for (const [quantity, total] of [
     [1, 520],

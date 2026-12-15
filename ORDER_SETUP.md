@@ -2,10 +2,20 @@
 
 ## December 2026 prices, WhatsApp, and car visor
 
+### Clean sales pages and price synchronization — December 15
+
+Public URLs are `/` (products), `/9in1crubber` (scrubber), `/carvisor` (visor), `/thank-you`, `/track`, and `/admin`. Product sales pages have a brand-only header. Vercel redirects old `.html` and Hot Deals links to the clean URLs; old private tracking fragments continue to work. The HTML source filenames remain unchanged for the Vite build.
+
+Checkout now reads the public catalog from `GET /functions/v1/place-order` before submitting. If the deployed function is old or its prices differ, no order is submitted. The POST also checks `expected_total` against its own validated price. Both products use GH₵520 / GH₵980 / GH₵1,400. Admin, customer emails, and tracking display the saved order total. Existing orders retain their original totals.
+
+To apply this version, run the product-catalog migration only if it has not already been applied, then redeploy `place-order`, `admin-orders`, and `track-order` from the regenerated `supabase/dashboard/` files, then deploy the frontend to Vercel. Updating frontend files alone cannot change deployed Supabase pricing or email content. An older `place-order` function will fail the new catalog check until redeployed.
+
+Browser Meta tracking supports both clean sales URLs and the clean thank-you URL after advertising consent. Successful submitted orders emit Lead with product identity and the server total. No paid Purchase event is fabricated for payment-on-delivery orders; Conversions API still requires its separate server integration and secret.
+
 1. Run `supabase/migrations/202612140001_product_catalog.sql` after the two existing migrations. It preserves previous totals, identifies past orders as scrubbers, adds an optional WhatsApp number, and replaces the original fixed-price database constraint. Do not rerun earlier migrations on an existing database.
 2. Run `npm run prepare:dashboard`, then redeploy `place-order`, `admin-orders`, and `track-order` using the matching files in `supabase/dashboard/`.
 3. Deploy the frontend after the migration and functions. Both products now cost GH₵520 / GH₵980 / GH₵1,400 for 1 / 2 / 3 units. Product pricing lives in `supabase/functions/_shared/catalog.js`; backend validation determines the saved total. Historical orders and notification retries use their saved totals.
-4. The new product page is `/car-visor.html` (also `/car-visor`). Its checkout saves the product identity and sends product-specific notifications. WhatsApp is an optional customer contact field; it is not sent to Meta or exposed through order tracking.
+4. The visor sales page is `/carvisor`. Its checkout saves the product identity and sends product-specific notifications. WhatsApp is an optional customer contact field; it is not sent to Meta or exposed through order tracking.
 
 The scrubber battery copy follows the supplied JY-9011 packaging photo: 3-hour charging, 90-minute continuous use, 25W maximum power. The photo does not confirm a mAh capacity. Return requests are directed to support; no return period has been invented.
 

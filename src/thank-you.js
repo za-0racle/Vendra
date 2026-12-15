@@ -20,7 +20,7 @@ if (!confirmation && location.hash) {
   confirmation = {
     reference: params.get('order'),
     productId: params.get('product') || defaultProductId,
-    trackingUrl: tracking ? '/track.html' + tracking : '',
+    trackingUrl: tracking ? '/track' + tracking : '',
     emailProvided: params.get('email') !== 'not_requested',
     emailStatus: params.get('email'),
     createdAt: Date.now(),

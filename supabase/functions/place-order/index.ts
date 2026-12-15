@@ -7,9 +7,11 @@
   trackingUrl,
 } from '../_shared/orders.js';
 import { env, configured, cors, json, readBody, rest, store } from '../_shared/http.ts';
+import { products } from '../_shared/catalog.js';
 Deno.serve(async (req: Request) => {
   if (!cors(req)) return json(req, 403, { error: 'This request origin is not allowed.' });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req)! });
+  if (req.method === 'GET') return json(req, 200, { products });
   if (req.method !== 'POST') return json(req, 405, { error: 'Method not allowed.' });
   if (!configured())
     return json(req, 503, {
@@ -28,7 +30,12 @@ Deno.serve(async (req: Request) => {
       return json(req, 429, { error: 'Please wait before submitting another order.' });
     let order;
     try {
-      order = validateOrder(await readBody(req));
+      const input = await readBody(req);
+      order = validateOrder(input);
+      if (input.expected_total !== undefined && input.expected_total !== order.total)
+        return json(req, 409, {
+          error: 'The package price has changed. Please refresh before ordering.',
+        });
     } catch {
       return json(req, 400, {
         error: 'Check your name, phone, address, email, and selected package.',

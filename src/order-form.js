@@ -68,6 +68,22 @@ form.addEventListener('submit', async (event) => {
     delete data.other_city;
     data.requestKey = requestKey;
     data.product_id = productId;
+    // Check the deployed backend before saving so an old function cannot silently
+    // charge a different price from the package shown on the sales page.
+    let liveCatalog;
+    try {
+      liveCatalog = await request('/functions/v1/place-order');
+    } catch {
+      throw new Error(
+        'Ordering is being updated. Please try again shortly or contact Vendrahub on WhatsApp.',
+      );
+    }
+    const expectedTotal = totals[Number(data.quantity)];
+    if (liveCatalog.products?.[productId]?.prices?.[data.quantity] !== expectedTotal)
+      throw new Error(
+        'The package prices are being updated. Please refresh the page or contact Vendrahub.',
+      );
+    data.expected_total = expectedTotal;
     const payload = await request('/functions/v1/place-order', { method: 'POST', body: data });
     // A saved order is a lead: this endpoint does not verify payment.
     if (payload.id && Number.isFinite(payload.total))
@@ -85,7 +101,7 @@ form.addEventListener('submit', async (event) => {
       emailStatus: payload.customer_email_status || 'pending',
       createdAt: Date.now(),
     };
-    let destination = '/thank-you.html';
+    let destination = '/thank-you';
     try {
       sessionStorage.setItem('vendrahub-confirmation', JSON.stringify(confirmation));
     } catch {

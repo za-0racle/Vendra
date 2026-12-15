@@ -1,10 +1,29 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
+const friendlyPaths = {
+  '/9in1crubber': '/hot-deals.html',
+  '/carvisor': '/car-visor.html',
+  '/admin': '/admin.html',
+  '/track': '/track.html',
+  '/thank-you': '/thank-you.html',
+};
+function serveFriendlyPaths(server) {
+  server.middlewares.use((req, _res, next) => {
+    const url = new URL(req.url, 'http://localhost');
+    if (friendlyPaths[url.pathname]) req.url = friendlyPaths[url.pathname] + url.search;
+    next();
+  });
+}
 export default defineConfig({
   // Saved reference pages are not part of the published site; only referenced assets are bundled.
   publicDir: false,
   plugins: [
+    {
+      name: 'friendly-page-paths',
+      configureServer: serveFriendlyPaths,
+      configurePreviewServer: serveFriendlyPaths,
+    },
     {
       name: 'brand-metadata-assets',
       generateBundle() {
