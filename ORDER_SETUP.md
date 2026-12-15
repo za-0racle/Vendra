@@ -2,6 +2,10 @@
 
 ## December 2026 prices, WhatsApp, and car visor
 
+### Dated order references
+
+Run `supabase/migrations/202612150001_dated_order_references.sql` once after the previous migrations. New references use `VH` + two-digit year + two-digit month + a serial padded to at least four digits, based on the creation date in Ghana. December 2026 serial 20 is `VH26120020`. The existing global serial continues without resetting each month. Existing references and tracking links are preserved. Emails, admin, tracking, and confirmation already read the saved reference, so this change needs only the database migration. It has not been applied to the live database by the coding agent.
+
 ### Clean sales pages and price synchronization — December 15
 
 Public URLs are `/` (products), `/9in1crubber` (scrubber), `/carvisor` (visor), `/thank-you`, `/track`, and `/admin`. Product sales pages have a brand-only header. Vercel redirects old `.html` and Hot Deals links to the clean URLs; old private tracking fragments continue to work. The HTML source filenames remain unchanged for the Vite build.

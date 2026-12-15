@@ -17,3 +17,89 @@
   color: #46584d;
   font-size: 14px;
 }
+
+/* Every festive element stays in its own row, clear of the logo and hero. */
+.sales-header.scrubber-header {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+.scrubber-christmas-strip {
+  height: 8px;
+  background-color: #173e35;
+  background-image:
+    radial-gradient(circle at 10px 3px, #eedba8 0 2px, transparent 3px),
+    radial-gradient(circle at 30px 3px, #bf5748 0 2px, transparent 3px),
+    radial-gradient(circle at 50px 3px, #b0c69b 0 2px, transparent 3px);
+  background-size: 60px 8px;
+}
+.scrubber-announcement {
+  overflow: hidden;
+  background: #173e35;
+  color: #fff7e7;
+  border-bottom: 1px solid #c6a66a;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 30px;
+}
+.scrubber-ticker {
+  display: flex;
+  width: max-content;
+  animation: scrubber-offers 32s linear infinite;
+}
+.scrubber-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding-right: 38px;
+  flex-shrink: 0;
+}
+.scrubber-ticker-group > span {
+  white-space: nowrap;
+}
+.scrubber-ticker-group > span:first-child {
+  color: #eedba8;
+}
+.scrubber-announcement:hover .scrubber-ticker {
+  animation-play-state: paused;
+}
+.scrubber-logo-row {
+  display: grid;
+  place-items: center;
+  min-height: 66px;
+  padding: 12px 20px;
+}
+.scrubber-logo-row .brand {
+  font-size: 32px;
+  line-height: 1.25;
+}
+@keyframes scrubber-offers {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 650px) {
+  .scrubber-logo-row {
+    min-height: 60px;
+    padding: 10px 20px;
+  }
+  .scrubber-logo-row .brand {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrubber-ticker {
+    animation: none;
+    width: 100%;
+  }
+  .scrubber-ticker-group {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding: 0 12px;
+    width: 100%;
+  }
+  .scrubber-ticker-group[aria-hidden='true'] {
+    display: none;
+  }
+}

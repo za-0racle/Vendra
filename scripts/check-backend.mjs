@@ -1,4 +1,5 @@
 ﻿import fs from 'node:fs';
+import { products } from '../supabase/functions/_shared/catalog.js';
 if (fs.existsSync('.env.local')) process.loadEnvFile('.env.local');
 const base = (process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
 const key = process.env.VITE_SUPABASE_ANON_KEY;
@@ -8,6 +9,12 @@ if (!base || !key) {
 }
 const origin = 'https://vendrahub.com';
 const checks = [
+  {
+    name: 'Order function: current package prices',
+    path: '/functions/v1/place-order',
+    method: 'GET',
+    catalog: true,
+  },
   { name: 'Supabase public Auth connection', path: '/auth/v1/settings', method: 'GET' },
   {
     name: 'Order function: production-origin preflight',
@@ -39,10 +46,25 @@ for (const check of checks) {
     });
     const allowed =
       check.method !== 'OPTIONS' || response.headers.get('access-control-allow-origin') === origin;
-    const ok = response.ok && allowed;
+    let catalogMatches = true;
+    if (check.catalog && response.ok) {
+      const payload = await response.json().catch(() => ({}));
+      catalogMatches = Object.entries(products).every(([id, product]) =>
+        Object.entries(product.prices).every(
+          ([quantity, price]) => payload.products?.[id]?.prices?.[quantity] === price,
+        ),
+      );
+    }
+    const ok = response.ok && allowed && catalogMatches;
     console.log(
       `${ok ? 'PASS' : 'FAIL'} ${check.name}: HTTP ${response.status}${!allowed ? ' (custom domain not allowed)' : ''}`,
     );
+    if (check.catalog && response.status === 405)
+      console.log(
+        'The deployed place-order function is outdated: redeploy supabase/dashboard/place-order.ts.',
+      );
+    if (!catalogMatches)
+      console.log('The deployed package prices differ from the storefront catalog.');
     if (!ok) failed = true;
   } catch {
     console.log(`UNVERIFIED ${check.name}: network connection failed or timed out.`);
