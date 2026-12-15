@@ -1,0 +1,80 @@
+/* The original festive graphics in a compact, separate section. */
+.scrubber-festive-welcome .christmas-deal-inner {
+  grid-template-columns: 64px minmax(0, 1fr) 72px;
+  gap: 20px;
+  padding-top: 10px;
+  padding-bottom: 6px;
+}
+.scrubber-festive-welcome + .hero.hero-background {
+  min-height: 0;
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+.scrubber-festive-welcome .christmas-tree {
+  position: static;
+  font-size: 54px;
+  opacity: 1;
+}
+.scrubber-festive-welcome .christmas-gifts {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 3px;
+  font-size: 30px;
+}
+.scrubber-festive-welcome .christmas-gifts span {
+  font-size: 18px;
+  animation: christmas-glow 3s ease-in-out infinite alternate;
+}
+.scrubber-festive-welcome .eyebrow {
+  margin-bottom: 3px;
+  padding-right: 0;
+  font-size: 12px;
+}
+.scrubber-festive-welcome h2 {
+  font-size: clamp(24px, 2.7vw, 30px);
+}
+.scrubber-festive-welcome p {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.scrubber-festive-welcome p a {
+  color: #f1cf94;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .scrubber-festive-welcome .christmas-deal-inner {
+    grid-template-columns: 44px minmax(0, 1fr) 30px;
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+  .scrubber-festive-welcome .christmas-tree {
+    position: static;
+    font-size: 34px;
+  }
+  .scrubber-festive-welcome .christmas-gifts {
+    flex-direction: column;
+    font-size: 22px;
+  }
+  .scrubber-festive-welcome .christmas-gifts span {
+    display: none;
+  }
+  .scrubber-festive-welcome h2 {
+    font-size: 22px;
+  }
+  .scrubber-festive-welcome + .hero.hero-background {
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+  .scrubber-festive-welcome p {
+    max-width: none;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrubber-festive-welcome .christmas-gifts span {
+    animation: none;
+  }
+}

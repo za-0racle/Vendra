@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/src/storefront.css" />
     <link rel="stylesheet" href="/src/sales-page.css" />
     <link rel="stylesheet" href="/src/christmas.css" />
+    <link rel="stylesheet" href="/src/scrubber-christmas.css" />
   </head>
   <body data-product-id="9-in-1-spin-scrubber" class="hot-deals-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -113,7 +114,6 @@
       </defs>
     </svg>
     <header class="sales-header scrubber-header">
-      <div class="scrubber-christmas-strip" aria-hidden="true"></div>
       <div class="scrubber-announcement" role="region" aria-label="Christmas offers">
         <div class="scrubber-ticker">
           <div class="scrubber-ticker-group">
@@ -135,8 +135,31 @@
       <div class="scrubber-logo-row">
         <a class="brand" href="/" aria-label="Vendrahub home">Vendrahub</a>
       </div>
+      <div class="scrubber-christmas-strip" aria-hidden="true">
+        <span class="scrubber-christmas-tree">🎄</span>
+        <span class="scrubber-string-lights"></span>
+        <span class="scrubber-christmas-tree">🎁</span>
+      </div>
     </header>
     <main id="main">
+      <section class="christmas-deal scrubber-festive-welcome" aria-labelledby="christmas-title">
+        <div class="festive-snow" aria-hidden="true">
+          <span style="--i: 0">✦</span><span style="--i: 1">❄</span> <span style="--i: 2">✧</span
+          ><span style="--i: 3">✦</span> <span style="--i: 4">❄</span><span style="--i: 5">✧</span>
+          <span style="--i: 6">✦</span><span style="--i: 7">❄</span> <span style="--i: 8">✧</span
+          ><span style="--i: 9">✦</span> <span style="--i: 10">❄</span
+          ><span style="--i: 11">✧</span>
+        </div>
+        <div class="wrap christmas-deal-inner">
+          <div class="christmas-tree" aria-hidden="true">🎄</div>
+          <div class="scrubber-festive-copy">
+            <span class="eyebrow">Christmas at Vendrahub</span>
+            <h2 id="christmas-title">Less cleaning. More Christmas.</h2>
+            <p>9-in-1 Spin Scrubber · From GH₵520 · <a href="#packages">Shop packages</a></p>
+          </div>
+          <div class="christmas-gifts" aria-hidden="true">🎁<span>✧</span>🎁</div>
+        </div>
+      </section>
       <section class="hero hero-background" aria-labelledby="hero-title">
         <div class="hero-copy">
           <span class="eyebrow">9-in-1 Electric Spin Scrubber</span>
