@@ -43,6 +43,9 @@ if (
   $('thanks-message').textContent =
     `Your ${products[productId].name} order has been submitted successfully!`;
   $('confirmation-copy').hidden = false;
+  $('confirmation-detail').textContent =
+    "We're excited to serve you, and we're preparing to confirm your order.";
+  $('call-message').textContent = 'Please expect our confirmation call!';
   $('thanks-product-image').src = productImages[productId];
   $('thanks-product-image').alt = products[productId].name;
   $('product-photo').hidden = false;

@@ -28,20 +28,32 @@
           Complete your order to see your confirmation here.
           <a href="/">Browse our products</a>.
         </p>
-        <div id="confirmation-copy" hidden>
-          <p>We’re excited to serve you, and we’re preparing to confirm your order.</p>
+        <div id="confirmation-copy">
+          <p id="confirmation-detail">
+            We're excited to serve you. Place your order and our team will call to confirm it.
+          </p>
           <div class="call-notice">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"
               />
             </svg>
-            <h2><span>Important</span>Please expect our confirmation call!</h2>
+            <h2>
+              <span>Important</span
+              ><span id="call-message">After ordering, please expect our confirmation call!</span>
+            </h2>
           </div>
         </div>
       </section>
-      <figure id="product-photo" hidden>
-        <img id="thanks-product-image" alt="" width="1000" height="1000" fetchpriority="high" />
+      <figure id="product-photo">
+        <img
+          id="thanks-product-image"
+          src="/public/scrubber-full-kit.jpg"
+          alt="9-in-1 Electric Spin Scrubber"
+          width="1000"
+          height="1000"
+          fetchpriority="high"
+        />
       </figure>
     </main>
     <script type="module" src="/src/thank-you.js"></script>

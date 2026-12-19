@@ -71,7 +71,7 @@ test('revocation stops events and regrant does not replay denied conversions', (
     false,
   );
 });
-test('stable conversion IDs deduplicate across instances; parameters omit PII', () => {
+test('purchase IDs deduplicate across instances; value and currency are sent without PII', () => {
   const b = browser();
   b.pixel.setConsent(true);
   b.capture();
@@ -81,15 +81,16 @@ test('stable conversion IDs deduplicate across instances; parameters omit PII', 
     token: 'secret',
     password: 'secret',
   };
-  assert.equal(b.pixel.track('Lead', params, { eventId: 'order-123', once: true }), 'order-123');
-  assert.equal(b.pixel.track('Lead', params, { eventId: 'order-123', once: true }), false);
+  assert.equal(b.pixel.track('Purchase', params, { eventId: 'order-123', once: true }), 'order-123');
+  assert.equal(b.pixel.track('Purchase', params, { eventId: 'order-123', once: true }), false);
   const event = b.calls[0];
   assert.equal(event[0], 'trackSingle');
+  assert.equal(event[2], 'Purchase');
   assert.deepEqual(event[3], scrubberContent(2, 900));
   assert.deepEqual(event[4], { eventID: 'order-123' });
   const next = browser({ storage: b.storage });
   next.pixel.restoreConsent();
-  assert.equal(next.pixel.track('Lead', params, { eventId: 'order-123', once: true }), false);
+  assert.equal(next.pixel.track('Purchase', params, { eventId: 'order-123', once: true }), false);
 });
 test('private paths, tokens and unknown query parameters cannot initialize Pixel', () => {
   for (const path of [

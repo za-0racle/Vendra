@@ -85,10 +85,10 @@ form.addEventListener('submit', async (event) => {
       );
     data.expected_total = expectedTotal;
     const payload = await request('/functions/v1/place-order', { method: 'POST', body: data });
-    // A saved order is a lead: this endpoint does not verify payment.
+    // Count an accepted cash-on-delivery order as a purchase, once per saved order.
     if (payload.id && Number.isFinite(payload.total))
-      metaPixel.track('Lead', scrubberContent(Number(data.quantity), payload.total, productId), {
-        eventId: 'order-lead-' + payload.id,
+      metaPixel.track('Purchase', scrubberContent(Number(data.quantity), payload.total, productId), {
+        eventId: 'order-purchase-' + payload.id,
         once: true,
       });
     const ref = payload.order_number || payload.id;

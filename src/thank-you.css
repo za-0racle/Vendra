@@ -116,7 +116,7 @@ h1 {
     600 18px/1.55 'DM Sans',
     sans-serif;
 }
-.call-notice h2 span {
+.call-notice h2 > span:first-child {
   display: block;
   margin-bottom: 3px;
   font-size: 13px;
